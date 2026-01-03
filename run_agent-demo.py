@@ -1,13 +1,13 @@
 from bot.agent import RootAgent
 
-root_agent = RootAgent()
+agent = RootAgent()
 
-root_agent.process_message("Manager", "Employee", "You never do your job properly")
-root_agent.process_message("Manager", "Employee", "This is unacceptable behavior")
-root_agent.process_message("Manager", "Employee", "Fix this immediately")
+print("✅ Agent ready.")
 
-result = root_agent.finalize_decision()
+while True:
+    msg = input("Message (exit to quit): ")
+    if msg.lower() == "exit":
+        break
 
-print("\n--- ROOT AGENT OUTPUT ---")
-for k, v in result.items():
-    print(f"{k}: {v}")
+    result = agent.analyze(msg)
+    print(result)

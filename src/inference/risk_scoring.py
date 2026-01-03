@@ -1,8 +1,17 @@
-def compute_risk(scores):
-    avg_score = sum(scores) / len(scores)
+from bot.risk_levels.low import RiskLow
+from bot.risk_levels.medium import RiskMedium
+from bot.risk_levels.high import RiskHigh
+from bot.risk_levels.critical import RiskCritical
 
-    if avg_score > 0.65:
-        return "HIGH"
-    elif avg_score > 0.35:
-        return "MEDIUM"
-    return "LOW"
+
+def resolve_risk(label: str, confidence: float):
+    confidence = float(confidence)
+
+    if confidence < 0.3:
+        return RiskLow(confidence)
+    elif confidence < 0.6:
+        return RiskMedium(confidence)
+    elif confidence < 0.8:
+        return RiskHigh(confidence)
+    else:
+        return RiskCritical(confidence)
